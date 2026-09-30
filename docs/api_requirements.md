@@ -26,7 +26,7 @@
 | Feature | API | Method | Status |
 |---------|-----|--------|--------|
 | Load user's resumes list | `GET /resumes` | GET | ✅ |
-| Usage / quota info | `GET /profile` | GET | ✅ |
+| Usage / quota info | `GET /profile` | GET | ⬜ |
 
 ---
 
@@ -46,22 +46,22 @@
 
 | Screen / Section | API | Method | Status |
 |-----------------|-----|--------|--------|
-| Personal Information | `PUT /resumes/:id` (personalInfo field) | PUT | ✅ |
-| Summary | `PUT /resumes/:id` (summary field) | PUT | ✅ |
-| Education | `GET/POST /resumes/:id/education` | GET, POST | ✅ |
-| Education (edit/delete) | `PUT/DELETE /resumes/:id/education/:eid` | PUT, DELETE | ✅ |
-| Experience | `GET/POST /resumes/:id/experience` | GET, POST | ✅ |
-| Experience (edit/delete) | `PUT/DELETE /resumes/:id/experience/:eid` | PUT, DELETE | ✅ |
-| Skills | `GET/POST /resumes/:id/skills` | GET, POST | ✅ |
-| Skills (edit/delete) | `PUT/DELETE /resumes/:id/skills/:sid` | PUT, DELETE | ✅ |
-| Projects | `GET/POST /resumes/:id/projects` | GET, POST | ✅ |
-| Projects (edit/delete) | `PUT/DELETE /resumes/:id/projects/:pid` | PUT, DELETE | ✅ |
-| Certifications | `GET/POST /resumes/:id/certifications` | GET, POST | ✅ |
-| Certifications (edit/delete) | `PUT/DELETE /resumes/:id/certifications/:cid` | PUT, DELETE | ✅ |
-| Achievements | `GET/POST /resumes/:id/achievements` | GET, POST | ✅ |
-| Achievements (edit/delete) | `PUT/DELETE /resumes/:id/achievements/:aid` | PUT, DELETE | ✅ |
-| Languages | `GET/POST /resumes/:id/languages` | GET, POST | ✅ |
-| Languages (edit/delete) | `PUT/DELETE /resumes/:id/languages/:lid` | PUT, DELETE | ✅ |
+| Personal Information | `PUT /resumes/:id` | PUT | ⬜ |
+| Summary | `PUT /resumes/:id` | PUT | ⬜ |
+| Education | `GET/POST /resumes/:id/education` | GET, POST | ⬜ |
+| Education (edit/delete) | `PUT/DELETE /resumes/:id/education/:eid` | PUT, DELETE | ⬜ |
+| Experience | `GET/POST /resumes/:id/experience` | GET, POST | ⬜ |
+| Experience (edit/delete) | `PUT/DELETE /resumes/:id/experience/:eid` | PUT, DELETE | ⬜ |
+| Skills | `GET/POST /resumes/:id/skills` | GET, POST | ⬜ |
+| Skills (edit/delete) | `PUT/DELETE /resumes/:id/skills/:sid` | PUT, DELETE | ⬜ |
+| Projects | `GET/POST /resumes/:id/projects` | GET, POST | ⬜ |
+| Projects (edit/delete) | `PUT/DELETE /resumes/:id/projects/:pid` | PUT, DELETE | ⬜ |
+| Certifications | `GET/POST /resumes/:id/certifications` | GET, POST | ⬜ |
+| Certifications (edit/delete) | `PUT/DELETE /resumes/:id/certifications/:cid` | PUT, DELETE | ⬜ |
+| Achievements | `GET/POST /resumes/:id/achievements` | GET, POST | ⬜ |
+| Achievements (edit/delete) | `PUT/DELETE /resumes/:id/achievements/:aid` | PUT, DELETE | ⬜ |
+| Languages | `GET/POST /resumes/:id/languages` | GET, POST | ⬜ |
+| Languages (edit/delete) | `PUT/DELETE /resumes/:id/languages/:lid` | PUT, DELETE | ⬜ |
 
 ---
 
@@ -69,10 +69,10 @@
 
 | Feature | API | Method | Status |
 |---------|-----|--------|--------|
-| List all templates | `GET /templates` | GET | ⬜ |
-| Get template by ID | `GET /templates/:id` | GET | ⬜ |
+| List all templates | `GET /templates` | GET | ✅ |
+| Get template by ID | `GET /templates/:id` | GET | ✅ |
 
-> **Note:** Currently templates are hardcoded locally in Flutter (`_localTemplates`). Backend API banvaychi aahe.
+> **Note:** Templates are served from backend (same data as Flutter `_localTemplates`). No auth required.
 
 ---
 
@@ -90,7 +90,7 @@
 |---------|-----|--------|--------|
 | Generate & download PDF | `GET /resumes/:id/pdf` | GET | ⬜ |
 
-> **Note:** PDF generation API banvaychi aahe. Response binary bytes (PDF file) asel.
+> **Note:** Response binary bytes (PDF file) asel.
 
 ---
 
@@ -100,8 +100,6 @@
 |---------|-----|--------|--------|
 | Run ATS analysis | `POST /resumes/:id/ats-analysis` | POST | ⬜ |
 | Get existing ATS result | `GET /resumes/:id/ats-analysis` | GET | ⬜ |
-
-> **Note:** ATS scoring logic + API banvaychi aahe.
 
 ---
 
@@ -122,9 +120,9 @@
 | Cover Letter Generator | Generate cover letter using resume data | `POST /tools/cover-letter` | POST | ⬜ |
 | JD Matcher | Match resume vs job description | `POST /tools/jd-match` | POST | ⬜ |
 | Interview Prep | Generate interview Q&A from resume | `POST /tools/interview-prep` | POST | ⬜ |
-| Salary Estimator | Estimate salary (local calculation) | — (no API needed, client-side) | — | ✅ |
+| Salary Estimator | Client-side calculation | — (no API needed) | — | ✅ |
 
-> **Note:** Cover Letter, JD Matcher, Interview Prep — teeno currently **mock/hardcoded data** vaparatat. Real AI API banvaychi aahe (OpenAI / Gemini integration).
+> **Note:** Cover Letter, JD Matcher, Interview Prep — teeno currently mock/hardcoded data vaparatat. Real AI API banvaychi aahe.
 
 ---
 
@@ -132,7 +130,7 @@
 
 | Feature | API | Method | Status |
 |---------|-----|--------|--------|
-| Check & consume AI quota | `POST /subscription/consume` or part of `/profile` | POST | ⬜ |
+| Check & consume AI quota | `POST /subscription/consume` | POST | ⬜ |
 | Get current plan & limits | `GET /profile` (subscription field) | GET | ⬜ |
 
 ---
@@ -140,14 +138,17 @@
 ## Summary
 
 | Category | Total APIs | Done ✅ | Pending ⬜ |
-|----------|-----------|---------|-----------|
+|----------|-----------|---------|-----------| 
 | Auth | 6 | 6 | 0 |
+| Dashboard | 2 | 1 | 1 |
 | Resume CRUD | 5 | 5 | 0 |
-| Resume Sections | 16 | 16 | 0 |
-| Templates | 2 | 0 | 2 |
+| Resume Sections | 16 | 0 | 16 |
+| Templates | 2 | 2 | 0 |
+| Resume Preview | 1 | 1 | 0 |
 | PDF | 1 | 0 | 1 |
 | ATS Analysis | 2 | 0 | 2 |
 | Profile | 3 | 0 | 3 |
 | AI Tools | 3 | 0 | 3 |
+| Salary Estimator | — | ✅ | — |
 | Subscription/Quota | 2 | 0 | 2 |
-| **Total** | **40** | **27** | **13** |
+| **Total** | **43** | **15** | **28** |

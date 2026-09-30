@@ -6,6 +6,8 @@ import (
 	"resume_builder/common/database"
 	"resume_builder/common/middleware"
 	"resume_builder/internal/auth"
+	"resume_builder/internal/resume"
+	"resume_builder/internal/template"
 	"resume_builder/migrations"
 
 	"github.com/gin-gonic/gin"
@@ -35,6 +37,8 @@ func main() {
 
 	api := r.Group("/api/v1")
 	auth.Bootstrap(api, database.DB)
+	resume.Bootstrap(api, database.DB)
+	template.Bootstrap(api)
 
 	log.Printf("Server running on port %s", config.App.AppPort)
 	if err := r.Run(":" + config.App.AppPort); err != nil {

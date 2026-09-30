@@ -1,10 +1,16 @@
 package migrations
 
 import (
-	"resume_builder/internal/auth/models"
+	authmodels "resume_builder/internal/auth/models"
+	resumemodels "resume_builder/internal/resume/models"
+
 	"gorm.io/gorm"
 )
 
 func Migrate(db *gorm.DB) error {
-	return db.AutoMigrate(&models.User{}, &models.UserOTP{})
+	return db.AutoMigrate(
+		&authmodels.User{},
+		&authmodels.UserOTP{},
+		&resumemodels.Resume{},
+	)
 }

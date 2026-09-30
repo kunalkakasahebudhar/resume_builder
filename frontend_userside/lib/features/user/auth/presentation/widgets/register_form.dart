@@ -21,7 +21,7 @@ class _RegisterFormState extends ConsumerState<RegisterForm> {
   final _confirmPasswordController = TextEditingController();
   bool _obscurePassword = true;
   bool _obscureConfirmPassword = true;
-  bool _agreeToTerms = true;
+  bool _agreeToTerms = false;
 
   @override
   void dispose() {
