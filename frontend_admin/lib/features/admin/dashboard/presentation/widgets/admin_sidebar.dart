@@ -201,7 +201,13 @@ class AdminSidebar extends ConsumerWidget {
         message: isCollapsed ? item.title : '',
         child: InkWell(
           borderRadius: BorderRadius.circular(8),
-          onTap: () => context.go(item.route),
+          onTap: () {
+            final scaffoldState = Scaffold.maybeOf(context);
+            if (scaffoldState?.isDrawerOpen ?? false) {
+              scaffoldState!.closeDrawer();
+            }
+            context.go(item.route);
+          },
           child: Container(
             padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
             decoration: BoxDecoration(

@@ -7,7 +7,6 @@ import 'package:frontend_admin/core/widgets/app_button.dart';
 import 'package:frontend_admin/core/widgets/app_dialog.dart';
 import 'package:frontend_admin/core/widgets/app_text_field.dart';
 import 'package:frontend_admin/features/admin/auth/presentation/providers/admin_auth_provider.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/profile/presentation/widgets/admin_profile_form.dart';
 
 class AdminProfilePage extends ConsumerWidget {
@@ -18,11 +17,8 @@ class AdminProfilePage extends ConsumerWidget {
     final authState = ref.watch(adminAuthProvider);
     final admin = authState.admin;
 
-    return AdminLayout(
-      title: 'Admin Profile Settings',
-      currentPath: '/admin/profile',
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24.0),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -152,7 +148,6 @@ class AdminProfilePage extends ConsumerWidget {
             ),
           ],
         ),
-      ),
     );
   }
 

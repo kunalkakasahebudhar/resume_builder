@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import 'package:frontend_admin/app/theme/app_colors.dart';
 import 'package:frontend_admin/app/theme/app_text_styles.dart';
 import 'package:frontend_admin/core/widgets/app_loader.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/templates/presentation/providers/template_provider.dart';
 import 'package:frontend_admin/features/admin/templates/presentation/widgets/template_form.dart';
 
@@ -35,12 +34,9 @@ class _TemplateFormPageState extends ConsumerState<TemplateFormPage> {
     final state = ref.watch(templatesProvider);
     final isEdit = widget.templateId != null && widget.templateId != 'new';
 
-    return AdminLayout(
-      title: isEdit ? 'Edit Template' : 'Create New Template',
-      currentPath: '/admin/templates',
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
@@ -95,7 +91,6 @@ class _TemplateFormPageState extends ConsumerState<TemplateFormPage> {
               ),
           ],
         ),
-      ),
     );
   }
 }

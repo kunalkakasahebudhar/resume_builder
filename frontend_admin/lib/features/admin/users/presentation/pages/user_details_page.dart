@@ -8,7 +8,6 @@ import 'package:frontend_admin/core/widgets/app_button.dart';
 import 'package:frontend_admin/core/widgets/app_dialog.dart';
 import 'package:frontend_admin/core/widgets/app_error.dart';
 import 'package:frontend_admin/core/widgets/app_loader.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/users/presentation/providers/admin_users_provider.dart';
 import 'package:frontend_admin/features/admin/users/presentation/widgets/user_status_badge.dart';
 
@@ -35,12 +34,9 @@ class _UserDetailsPageState extends ConsumerState<UserDetailsPage> {
     final usersState = ref.watch(adminUsersProvider);
     final user = usersState.selectedUser;
 
-    return AdminLayout(
-      title: 'User Profile Details',
-      currentPath: '/admin/users',
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Back navigation button
@@ -333,7 +329,6 @@ class _UserDetailsPageState extends ConsumerState<UserDetailsPage> {
               ),
           ],
         ),
-      ),
     );
   }
 

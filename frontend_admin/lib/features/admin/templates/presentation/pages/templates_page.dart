@@ -4,7 +4,6 @@ import 'package:frontend_admin/app/theme/app_text_styles.dart';
 import 'package:frontend_admin/core/widgets/app_button.dart';
 import 'package:frontend_admin/core/widgets/app_error.dart';
 import 'package:frontend_admin/core/widgets/app_loader.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/templates/presentation/providers/template_provider.dart';
 import 'package:frontend_admin/features/admin/templates/presentation/widgets/template_card.dart';
 import 'package:go_router/go_router.dart';
@@ -17,12 +16,9 @@ class TemplatesPage extends ConsumerWidget {
     final state = ref.watch(templatesProvider);
     final notifier = ref.read(templatesProvider.notifier);
 
-    return AdminLayout(
-      title: 'ATS Resume Templates',
-      currentPath: '/admin/templates',
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Header Bar with "Add Template"
@@ -116,7 +112,6 @@ class TemplatesPage extends ConsumerWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

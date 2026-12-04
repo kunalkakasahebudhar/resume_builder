@@ -4,6 +4,7 @@ import 'package:frontend_admin/features/admin/analytics/presentation/pages/ats_a
 import 'package:frontend_admin/features/admin/auth/presentation/pages/admin_login_page.dart';
 import 'package:frontend_admin/features/admin/auth/presentation/providers/admin_auth_provider.dart';
 import 'package:frontend_admin/features/admin/dashboard/presentation/pages/admin_dashboard_page.dart';
+import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/profile/presentation/pages/admin_profile_page.dart';
 import 'package:frontend_admin/features/admin/resumes/presentation/pages/admin_resumes_page.dart';
 import 'package:frontend_admin/features/admin/templates/presentation/pages/template_form_page.dart';
@@ -12,14 +13,48 @@ import 'package:frontend_admin/features/admin/users/presentation/pages/user_deta
 import 'package:frontend_admin/features/admin/users/presentation/pages/users_page.dart';
 import 'package:go_router/go_router.dart';
 
+NoTransitionPage<void> _noTransitionPage(GoRouterState state, Widget child) {
+  return NoTransitionPage<void>(key: state.pageKey, child: child);
+}
+
+String _titleForPath(String path) {
+  if (path.startsWith('/admin/users/')) {
+    return 'User Profile Details';
+  }
+  if (path == '/admin/users') {
+    return 'Users Management';
+  }
+  if (path == '/admin/resumes') {
+    return 'Resume Documents Management';
+  }
+  if (path == '/admin/templates/new') {
+    return 'Create New Template';
+  }
+  if (path.startsWith('/admin/templates/')) {
+    return 'Edit Template';
+  }
+  if (path == '/admin/templates') {
+    return 'ATS Resume Templates';
+  }
+  if (path == '/admin/analytics') {
+    return 'ATS Analytics & Scoring Engine';
+  }
+  if (path == '/admin/profile') {
+    return 'Admin Profile Settings';
+  }
+  return 'Dashboard Overview';
+}
+
 final appRouterProvider = Provider<GoRouter>((ref) {
   final authNotifier = ref.watch(adminAuthProvider.notifier);
-  final authState = ref.watch(adminAuthProvider);
+  final refreshListenable = GoRouterRefreshStream(authNotifier.stream);
+  ref.onDispose(refreshListenable.dispose);
 
   return GoRouter(
     initialLocation: '/admin/dashboard',
-    refreshListenable: GoRouterRefreshStream(authNotifier.stream),
+    refreshListenable: refreshListenable,
     redirect: (BuildContext context, GoRouterState state) {
+      final authState = ref.read(adminAuthProvider);
       if (!authState.isInitialized) {
         return null;
       }
@@ -42,54 +77,81 @@ final appRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/', redirect: (context, state) => '/admin/dashboard'),
       GoRoute(
         path: '/admin/login',
-        builder: (context, state) => const AdminLoginPage(),
+        pageBuilder: (context, state) =>
+            _noTransitionPage(state, const AdminLoginPage()),
       ),
-      GoRoute(
-        path: '/admin/dashboard',
-        builder: (context, state) => const AdminDashboardPage(),
-      ),
-      GoRoute(
-        path: '/admin/users',
-        builder: (context, state) => const UsersPage(),
+      ShellRoute(
+        pageBuilder: (context, state, child) {
+          final currentPath = state.uri.path;
+          return NoTransitionPage<void>(
+            key: state.pageKey,
+            child: AdminLayout(
+              title: _titleForPath(currentPath),
+              currentPath: currentPath,
+              child: child,
+            ),
+          );
+        },
         routes: [
           GoRoute(
-            path: ':id',
-            builder: (context, state) {
-              final id = state.pathParameters['id'] ?? '';
-              return UserDetailsPage(userId: id);
-            },
-          ),
-        ],
-      ),
-      GoRoute(
-        path: '/admin/resumes',
-        builder: (context, state) => const AdminResumesPage(),
-      ),
-      GoRoute(
-        path: '/admin/templates',
-        builder: (context, state) => const TemplatesPage(),
-        routes: [
-          GoRoute(
-            path: 'new',
-            builder: (context, state) =>
-                const TemplateFormPage(templateId: 'new'),
+            path: '/admin/dashboard',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const AdminDashboardPage()),
           ),
           GoRoute(
-            path: ':id',
-            builder: (context, state) {
-              final id = state.pathParameters['id'];
-              return TemplateFormPage(templateId: id);
-            },
+            path: '/admin/users',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const UsersPage()),
+            routes: [
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) {
+                  final id = state.pathParameters['id'] ?? '';
+                  return _noTransitionPage(state, UserDetailsPage(userId: id));
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/admin/resumes',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const AdminResumesPage()),
+          ),
+          GoRoute(
+            path: '/admin/templates',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const TemplatesPage()),
+            routes: [
+              GoRoute(
+                path: 'new',
+                pageBuilder: (context, state) => _noTransitionPage(
+                  state,
+                  const TemplateFormPage(templateId: 'new'),
+                ),
+              ),
+              GoRoute(
+                path: ':id',
+                pageBuilder: (context, state) {
+                  final id = state.pathParameters['id'];
+                  return _noTransitionPage(
+                    state,
+                    TemplateFormPage(templateId: id),
+                  );
+                },
+              ),
+            ],
+          ),
+          GoRoute(
+            path: '/admin/analytics',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const AtsAnalyticsPage()),
+          ),
+          GoRoute(
+            path: '/admin/profile',
+            pageBuilder: (context, state) =>
+                _noTransitionPage(state, const AdminProfilePage()),
           ),
         ],
-      ),
-      GoRoute(
-        path: '/admin/analytics',
-        builder: (context, state) => const AtsAnalyticsPage(),
-      ),
-      GoRoute(
-        path: '/admin/profile',
-        builder: (context, state) => const AdminProfilePage(),
       ),
     ],
   );

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend_admin/app/theme/app_colors.dart';
 import 'package:frontend_admin/app/theme/app_text_styles.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_stat_card.dart';
 import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/recent_activity_card.dart';
 
@@ -84,11 +83,8 @@ class AdminDashboardPage extends StatelessWidget {
       {'resume': 'Frontend_Lead.pdf', 'user': 'Sameer Joshi', 'template': 'ATS Professional', 'atsScore': 74, 'updated': '1d ago'},
     ];
 
-    return AdminLayout(
-      title: 'Dashboard Overview',
-      currentPath: '/admin/dashboard',
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24.0),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -197,7 +193,6 @@ class AdminDashboardPage extends StatelessWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

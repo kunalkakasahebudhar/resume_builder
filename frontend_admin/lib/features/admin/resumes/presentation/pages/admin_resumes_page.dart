@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:frontend_admin/app/theme/app_colors.dart';
 import 'package:frontend_admin/core/widgets/app_error.dart';
 import 'package:frontend_admin/core/widgets/app_loader.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/resumes/presentation/providers/admin_resumes_provider.dart';
 import 'package:frontend_admin/features/admin/resumes/presentation/widgets/resume_filter.dart';
 import 'package:frontend_admin/features/admin/resumes/presentation/widgets/resume_search_bar.dart';
@@ -17,12 +16,9 @@ class AdminResumesPage extends ConsumerWidget {
     final resumesState = ref.watch(adminResumesProvider);
     final resumesNotifier = ref.read(adminResumesProvider.notifier);
 
-    return AdminLayout(
-      title: 'Resume Documents Management',
-      currentPath: '/admin/resumes',
-      child: Padding(
-        padding: const EdgeInsets.all(24.0),
-        child: Column(
+    return Padding(
+      padding: const EdgeInsets.all(24.0),
+      child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Filter & Search Controls Card
@@ -107,7 +103,6 @@ class AdminResumesPage extends ConsumerWidget {
             ),
           ],
         ),
-      ),
     );
   }
 }

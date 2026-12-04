@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend_admin/app/theme/app_colors.dart';
 import 'package:frontend_admin/app/theme/app_text_styles.dart';
-import 'package:frontend_admin/features/admin/dashboard/presentation/widgets/admin_layout.dart';
 import 'package:frontend_admin/features/admin/analytics/presentation/widgets/analytics_stat_card.dart';
 import 'package:frontend_admin/features/admin/analytics/presentation/widgets/ats_score_chart.dart';
 import 'package:frontend_admin/features/admin/analytics/presentation/widgets/common_warnings_card.dart';
@@ -88,11 +87,8 @@ class AtsAnalyticsPage extends StatelessWidget {
       },
     ];
 
-    return AdminLayout(
-      title: 'ATS Analytics & Scoring Engine',
-      currentPath: '/admin/analytics',
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24.0),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -241,7 +237,6 @@ class AtsAnalyticsPage extends StatelessWidget {
             CommonWarningsCard(warnings: warnings),
           ],
         ),
-      ),
     );
   }
 }
